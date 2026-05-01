@@ -1,0 +1,57 @@
+# LLM Configuration
+llm:
+  provider: "deepseek"
+  model: "DeepSeek-V4-Pro"
+  api_key_env: "ANTHROPIC_AUTH_TOKEN"
+  base_url: "https://api.deepseek.com/anthropic"
+  temperature: 0.3
+  max_tokens: 8192
+  request_timeout: 120
+
+# Search Configuration
+search:
+  engine: "duckduckgo"
+  serpapi_key_env: "SERPAPI_API_KEY"
+  max_results_per_query: 5
+  fetch_page_content: true
+  fetch_timeout: 15
+
+# Pipeline Configuration
+pipeline:
+  agents:
+    research: true
+    analysis: true
+    report_writer: true
+    review: true
+  parallel_searches: 3
+
+# Depth Presets
+depth_presets:
+  quick:
+    search_queries: 3
+    report_max_sections: 5
+    review_rounds: 1
+  standard:
+    search_queries: 6
+    report_max_sections: 8
+    review_rounds: 2
+  deep:
+    search_queries: 12
+    report_max_sections: 12
+    review_rounds: 3
+
+# Report Configuration
+report:
+  output_dir: "./reports"
+  formats:
+    - markdown
+    - docx
+  include_toc: true
+  include_sources: true
+  language: "zh-CN"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "research.log"
+  format: "rich"
